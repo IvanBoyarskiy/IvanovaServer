@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Вход в систему</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:replace="~{base :: header}"></header>
+
+<main>
+    <div class="card" style="max-width: 400px; margin: 40px auto;">
+        <h1>Вход в систему</h1>
+
+        <div th:if="${param.error}" class="error-banner">
+            Неверное имя пользователя или пароль.
+        </div>
+        <div th:if="${param.logout}" class="success-banner">
+            Вы успешно вышли из системы.
+        </div>
+
+        <form th:action="@{/login}" method="post">
+            <div class="form-group">
+                <label for="username">Имя пользователя:</label>
+                <input type="text" id="username" name="username" required autofocus>
+            </div>
+            <div class="form-group">
+                <label for="password">Пароль:</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <button type="submit" style="width: 100%;">Войти</button>
+        </form>
+    </div>
+</main>
+</body>
+</html>

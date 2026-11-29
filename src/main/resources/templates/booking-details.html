@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="'Бронирование #' + ${booking.id}">Детали бронирования</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:replace="~{base :: header}"></header>
+
+<main>
+    <div class="card">
+        <h1>Детали бронирования #<span th:text="${booking.id}"></span></h1>
+
+        <p><strong>Гость:</strong> <span th:text="${booking.guest.username}"></span></p>
+        <p><strong>Номер:</strong> <span th:text="${booking.room.roomNumber}"></span>
+            (<span th:text="${booking.room.roomCategory}"></span>)</p>
+        <p><strong>Дата заезда:</strong> <span th:text="${booking.bookingStartDate}"></span></p>
+        <p><strong>Дата выезда:</strong> <span th:text="${booking.bookingEndDate}"></span></p>
+        <p><strong>Количество гостей:</strong> <span th:text="${booking.numberOfGuests}"></span></p>
+        <p><strong>Статус:</strong> <span th:text="${booking.bookingStatus}"></span></p>
+
+        <p th:if="${booking.approvedBy != null}">
+            <strong>Подтверждено сотрудником:</strong>
+            <span th:text="${booking.approvedBy.username}"></span>
+        </p>
+    </div>
+</main>
+
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>
+

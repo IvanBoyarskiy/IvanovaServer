@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Бронирование успешно</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:replace="~{base :: header}"></header>
+
+<main>
+    <div class="success-banner" style="text-align: center; padding: 40px;">
+        <h1>Заявка на бронирование успешно отправлена!</h1>
+        <p>Наш менеджер свяжется с вами для подтверждения.</p>
+        <br>
+        <a th:href="@{/}" style="color: #2e7d32; font-weight: bold;">Вернуться на главную</a>
+    </div>
+</main>
+
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

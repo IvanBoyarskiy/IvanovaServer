@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Новое бронирование</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:replace="~{base :: header}"></header>
+
+<main>
+    <div class="card" style="max-width: 600px; margin: 0 auto;">
+        <h1>Оформить бронирование</h1>
+
+        <form th:action="@{/bookings/new}" th:object="${bookingForm}" method="post">
+
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+
+            <div class="form-group">
+                <label for="roomId">Номер</label>
+                <select id="roomId" th:field="*{roomId}"
+                        th:classappend="${#fields.hasErrors('roomId')} ? 'invalid' : ''">
+                    <option value="">Выберите номер</option>
+                    <option th:each="room : ${rooms}"
+                            th:value="${room.id}"
+                            th:text="${room.roomNumber} + ' (' + ${room.roomCategory} + ') - ' + ${room.roomPrice} + ' руб.'">
+                    </option>
+                </select>
+                <ul class="error-list" th:if="${#fields.hasErrors('roomId')}">
+                    <li th:each="err : ${#fields.errors('roomId')}" th:text="${err}"></li>
+                </ul>
+            </div>
+
+            <div class="date-row">
+                <div class="form-group">
+                    <label for="startDate">Дата заезда</label>
+                    <input type="date" id="startDate" th:field="*{startDate}"
+                           th:classappend="${#fields.hasErrors('startDate')} ? 'invalid' : ''">
+                    <ul class="error-list" th:if="${#fields.hasErrors('startDate')}">
+                        <li th:each="err : ${#fields.errors('startDate')}" th:text="${err}"></li>
+                    </ul>
+                </div>
+                <div class="form-group">
+                    <label for="endDate">Дата выезда</label>
+                    <input type="date" id="endDate" th:field="*{endDate}"
+                           th:classappend="${#fields.hasErrors('endDate')} ? 'invalid' : ''">
+                    <ul class="error-list" th:if="${#fields.hasErrors('endDate')}">
+                        <li th:each="err : ${#fields.errors('endDate')}" th:text="${err}"></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="numberOfGuests">Количество гостей</label>
+                <input type="number" id="numberOfGuests" th:field="*{numberOfGuests}"
+                       min="1" max="10" placeholder="От 1 до 10"
+                       th:classappend="${#fields.hasErrors('numberOfGuests')} ? 'invalid' : ''">
+                <ul class="error-list" th:if="${#fields.hasErrors('numberOfGuests')}">
+                    <li th:each="err : ${#fields.errors('numberOfGuests')}" th:text="${err}"></li>
+                </ul>
+            </div>
+
+            <button type="submit" style="margin-top: 10px; width: 100%;">Забронировать</button>
+        </form>
+    </div>
+</main>
+
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

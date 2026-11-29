@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Отчет по бронированиям</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:replace="~{base :: header}"></header>
+
+<main>
+    <div class="card">
+        <h1>Отчет по бронированиям</h1>
+
+        <div class="success-banner">
+            <h3>Статистика</h3>
+            <p>Количество бронирований со статусом PENDING (ожидают подтверждения):
+                <strong th:text="${pendingCount}">0</strong>
+            </p>
+        </div>
+
+        <h2>Заезды с <span th:text="${today}"></span> по <span th:text="${nextWeek}"></span></h2>
+
+        <div th:if="${upcomingBookings.isEmpty()}">
+            <p>На ближайшую неделю заездов не запланировано.</p>
+        </div>
+
+        <div th:each="booking : ${upcomingBookings}" class="card" style="border-left: 4px solid #2c3e50;">
+            <p><strong>Гость:</strong> <span th:text="${booking.guest.username}"></span>
+                (<span th:text="${booking.guest.email}"></span>)</p>
+            <p><strong>Номер:</strong> <span th:text="${booking.room.roomNumber}"></span></p>
+            <p><strong>Даты:</strong>
+                <span th:text="${#temporals.format(booking.bookingStartDate, 'dd.MM.yyyy')}"></span> —
+                <span th:text="${#temporals.format(booking.bookingEndDate, 'dd.MM.yyyy')}"></span>
+            </p>
+        </div>
+    </div>
+</main>
+
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

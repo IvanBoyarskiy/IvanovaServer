@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${appName} + ' - Главная'">Главная</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:replace="~{base :: header}"></header>
+
+<main>
+    <div class="card">
+        <h1 th:text="${welcomeMessage}">Добро пожаловать!</h1>
+        <p>Ознакомьтесь с нашим номерным фондом ниже.</p>
+    </div>
+
+    <div class="success-banner" th:if="${!isUnderMaintenance}">
+        <strong>Статус:</strong> Система работает в штатном режиме.
+        Доступно номеров: <span th:text="${rooms.size()}">0</span>.
+    </div>
+
+    <div class="error-banner" th:if="${isUnderMaintenance}">
+        <strong>Внимание!</strong> Система находится на техническом обслуживании.
+    </div>
+
+    <h2>Доступные номера</h2>
+
+    <div th:if="${rooms.isEmpty()}">
+        <p>К сожалению, сейчас нет доступных номеров.</p>
+    </div>
+
+    <div th:each="room : ${rooms}" class="card">
+        <h3>Номер <span th:text="${room.roomNumber}">101</span></h3>
+
+        <p>
+            <strong>Этаж:</strong> <span th:text="${room.roomFloor}">1</span>
+        </p>
+        <p>
+            <strong>Категория:</strong>
+            <span th:text="${#strings.capitalize(#strings.toLowerCase(room.roomCategory.name()))}">Standard</span>
+        </p>
+        <p>
+            <strong>Цена за ночь:</strong>
+            <span th:text="${room.roomPrice}">3000.00</span> руб.
+        </p>
+
+        <p th:if="${room.roomCategory.name() == 'SUITE'}"
+           style="color: #d35400; font-style: italic; margin-top: 8px;">
+            Номер повышенной комфортности (Люкс)
+        </p>
+        <p th:if="${room.roomCategory.name() == 'DELUXE'}"
+           style="color: #2980b9; font-style: italic; margin-top: 8px;">
+            Улучшенный номер
+        </p>
+    </div>
+</main>
+
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>
